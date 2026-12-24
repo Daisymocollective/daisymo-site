@@ -8,6 +8,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 <link rel="shortcut icon" href="favicon.ico">
 <title>FAQ — DaisyMo Collective</title>
+<meta name="description" content="Answers about booking DaisyMo Collective in Maple Grove, MN: hours, keypad access, parking, what's included, overtime, studio rules and policies.">
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -220,7 +222,8 @@
   <ul class="nav-links">
     <li><a href="index.html#spaces">Spaces</a></li>
     <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#membership">Membership</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="events.html">Events</a></li>
     <li><a href="gallery.html">Gallery</a></li>
     <li><a href="faq.html" class="active">FAQ</a></li>
     <li><a href="index.html#location">Visit</a></li>
@@ -462,10 +465,14 @@
   </div>
   <ul class="footer-links">
     <li><a href="booking.html">Book Studio</a></li>
-    <li><a href="booking.html?space=self">Self Studio</a></li>
+    <li><a href="booking.html?space=self">Self by DMC</a></li>
+    <li><a href="booking.html?space=podcast">Podcast Room</a></li>
+    <li><a href="https://app.acuityscheduling.com/catalog.php?owner=37261287" target="_blank">Gift Cards</a></li>
     <li><a href="membership.html">Membership</a></li>
+    <li><a href="events.html">Events</a></li>
     <li><a href="gallery.html">Gallery</a></li>
     <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#location">Visit</a></li>
   </ul>
   <div class="footer-copy">© 2026 DaisyMo Collective · Maple Grove, MN</div>
 </footer>
@@ -489,5 +496,28 @@
   });
 </script>
 
+
+<!-- mobile menu -->
+<style>
+  .nav-toggle{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;margin-right:.6rem;background:none;border:1px solid #C4B49A;color:#1C1814;cursor:pointer;font:400 1.3rem/1 Georgia,serif}
+  @media (max-width:900px){
+    .nav-toggle{display:inline-flex}
+    nav.nav-open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#F5F0E8;border-bottom:1px solid #E8DFCF;padding:.4rem 1.8rem 1rem;list-style:none;margin:0;z-index:200}
+    nav.nav-open .nav-links a{display:block;padding:.9rem 0;font-size:.8rem;border-bottom:1px solid #E8DFCF}
+  }
+</style>
+<script>
+{
+  const nav=document.querySelector('nav'), links=nav&&nav.querySelector('.nav-links'), cta=nav&&nav.querySelector('.nav-cta');
+  if(nav&&links){
+    if(getComputedStyle(nav).position==='static') nav.style.position='relative';
+    const b=document.createElement('button');
+    b.type='button'; b.className='nav-toggle'; b.setAttribute('aria-label','Menu'); b.setAttribute('aria-expanded','false'); b.textContent='\u2630';
+    nav.insertBefore(b, cta||null);
+    b.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);b.textContent=o?'\u2715':'\u2630';});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');b.setAttribute('aria-expanded','false');b.textContent='\u2630';}));
+  }
+}
+</script>
 </body>
 </html>
